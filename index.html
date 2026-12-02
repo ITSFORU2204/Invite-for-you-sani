@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Note For You</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #f6e6e8 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #3d2c2e;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    max-width: 420px;
+    width: 100%;
+    padding: 36px 28px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(180, 120, 130, 0.12);
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .step { display: none; animation: fadeIn 0.5s ease forwards; }
+  .step.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1, h2 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: #2b1d1f;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.35rem; }
+
+  p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #5c474a;
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: #c96473;
+    color: white;
+    box-shadow: 0 4px 15px rgba(201, 100, 115, 0.25);
+  }
+  .btn-primary:hover { background: #b55463; }
+
+  .btn-soft {
+    background: #f5ebed;
+    color: #5c474a;
+  }
+  .btn-soft:hover { background: #ebd9dc; }
+
+  .option-group { text-align: left; margin-bottom: 18px; }
+  .option-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #7a5c60;
+  }
+
+  select, input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #e3cfd2;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #3d2c2e;
+    background: #fff;
+    outline: none;
+  }
+
+  select:focus, input[type="text"]:focus { border-color: #c96473; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- STEP 1: Gentle Opening & Single Check -->
+  <div class="step active" id="step1">
+    <h1>Hey Saniya...✨</h1>
+    <p>I made this little space just for you so you never feel put on the spot. Before I say what's on my heart, I want to respect your world first.<br><br>Are you currently single?</p>
+    <button class="btn btn-primary" onclick="handleSingle('Yes, I am single')">Yes, I am</button>
+    <button class="btn btn-soft" onclick="handleSingle('No, I am taken')">No, I'm seeing someone</button>
+  </div>
+
+  <!-- STEP 1B: Graceful Exit if Taken -->
+  <div class="step" id="step1b">
+    <h2>Thank you for your honesty 🌿</h2>
+    <p>I'm really glad I asked respectfully. No awkwardness at all—I truly wish you nothing but happiness and a wonderful week ahead.</p>
+  </div>
+
+  <!-- STEP 2: Romantic Confession & Coffee Invite -->
+  <div class="step" id="step2">
+    <h2>I'm glad I asked... ☕</h2>
+    <p>Truth is, I really admire the person you are, and I like you. There's no rush and zero pressure—I'd just love the chance to understand each other better over a quiet cup of coffee.<br><br>Would you like to meet sometime?</p>
+    <button class="btn btn-primary" onclick="handleInvite('Yes, I would love to')">I'd love to grab coffee</button>
+    <button class="btn btn-soft" onclick="handleInvite('Prefer to keep things as friends')">I'd prefer to just stay friends</button>
+  </div>
+
+  <!-- STEP 2B: Graceful Exit if Friends -->
+  <div class="step" id="step2b">
+    <h2>I completely respect that 🤍</h2>
+    <p>Thank you for being open with me. Take all the space you need—nothing changes, and I'm still grateful to have you in my life as a friend.</p>
+  </div>
+
+  <!-- STEP 3: Designing the Date Together -->
+  <div class="step" id="step3">
+    <h2>You just made my day 🌸</h2>
+    <p>Since I want you to feel completely comfortable, you get to set the pace:</p>
+    
+    <div class="option-group">
+      <label class="option-label">What feels most comfortable?</label>
+      <select id="vibe">
+        <option value="Cozy coffee & pastries">Cozy coffee & pastries</option>
+        <option value="Tea & a sunset walk">Tea & a peaceful walk</option>
+        <option value="Surprise me with a quiet spot">Surprise me with a quiet spot</option>
+      </select>
+    </div>
+
+    <div class="option-group">
+      <label class="option-label">When are you usually free?</label>
+      <select id="timing">
+        <option value="A relaxed weekday evening">A relaxed weekday evening</option>
+        <option value="A slow weekend afternoon">A slow weekend afternoon</option>
+        <option value="Let's decide over text">Let's decide over text</option>
+      </select>
+    </div>
+
+    <div class="option-group">
+      <label class="option-label">Any favorite café or wish? (Optional)</label>
+      <input type="text" id="note" placeholder="Type anything here...">
+    </div>
+
+    <button class="btn btn-primary" id="submitBtn" onclick="submitFinal()">Send My Answers ✨</button>
+  </div>
+
+  <!-- STEP 4: Final Screen -->
+  <div class="step" id="step4">
+    <h2>Sent! 💌</h2>
+    <p>I've got your answers. Take your time—I'll send you a message soon so we can plan something lovely whenever you're ready.</p>
+  </div>
+
+</div>
+
+<script>
+  // PASTE YOUR FORMSPREE URL BELOW
+  const FORMSPREE_URL = "https://formspree.io/f/mrpqndkb";
+
+  let answers = {
+    isSingle: "",
+    coffeeInvite: "",
+    vibe: "",
+    timing: "",
+    note: ""
+  };
+
+  function showStep(id) {
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function sendData(data) {
+    if (FORMSPREE_URL === "YOUR_FORMSPREE_URL_HERE") return Promise.resolve();
+    return fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+  }
+
+  function handleSingle(choice) {
+    answers.isSingle = choice;
+    if (choice === 'Yes, I am single') {
+      showStep('step2');
+    } else {
+      sendData(answers);
+      showStep('step1b');
+    }
+  }
+
+  function handleInvite(choice) {
+    answers.coffeeInvite = choice;
+    if (choice === 'Yes, I would love to') {
+      showStep('step3');
+    } else {
+      sendData(answers);
+      showStep('step2b');
+    }
+  }
+
+  function submitFinal() {
+    const btn = document.getElementById('submitBtn');
+    btn.innerText = "Sending...";
+    btn.disabled = true;
+
+    answers.vibe = document.getElementById('vibe').value;
+    answers.timing = document.getElementById('timing').value;
+    answers.note = document.getElementById('note').value || "No extra note";
+
+    sendData(answers).then(() => {
+      showStep('step4');
+    }).catch(() => {
+      showStep('step4');
+    });
+  }
+</script>
+
+</body>
+</html>
